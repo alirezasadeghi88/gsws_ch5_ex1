@@ -6,12 +6,15 @@ import org.springframework.stereotype.Service;
 @Service
 public class CommentService {
 
-    @Autowired
-    private CommentRepository commentRepository;
+    public void sendComment(Comment c) {
+        CommentProcessor p = new CommentProcessor();
+        p.setComment(c);
+        p.processComment(c);
+        p.validateComment(c);
+        c = p.getComment();
 
-    public CommentRepository getCommentRepository() {
-        return commentRepository;
     }
+
 }
 
 
